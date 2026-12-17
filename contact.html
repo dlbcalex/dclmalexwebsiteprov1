@@ -34,8 +34,19 @@
      NEWCOMERS
      ============================================================ -->
     <section class="section-light contact-welcome">
+      <!-- rolling waves along the bottom of the section -->
+      <svg class="ct-waves" viewBox="0 0 2880 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="ct-wave ct-wave--1" d="M0 70 C 240 30, 480 30, 720 70 C 960 110, 1200 110, 1440 70 C 1680 30, 1920 30, 2160 70 C 2400 110, 2640 110, 2880 70 V160 H0 Z" />
+        <path class="ct-wave ct-wave--2" d="M0 95 C 240 65, 480 65, 720 95 C 960 125, 1200 125, 1440 95 C 1680 65, 1920 65, 2160 95 C 2400 125, 2640 125, 2880 95 V160 H0 Z" />
+        <path class="ct-wave ct-wave--3" d="M0 118 C 240 96, 480 96, 720 118 C 960 140, 1200 140, 1440 118 C 1680 96, 1920 96, 2160 118 C 2400 140, 2640 140, 2880 118 V160 H0 Z" />
+      </svg>
       <div class="wrap">
         <!-- Welcome card -->
+        <div class="ct-stage">
+          <!-- ripple rings pulsing out from behind the card -->
+          <div class="ct-ripples" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
         <div class="newcomer-card" data-reveal>
           <span class="newcomer-ring newcomer-ring--a" aria-hidden="true"></span>
           <span class="newcomer-ring newcomer-ring--b" aria-hidden="true"></span>
@@ -63,6 +74,7 @@
               >Fill Out the Form <span class="newcomer-btn-arrow">&rarr;</span></a
             >
           </div>
+        </div>
         </div>
 
         <!-- Contact cards -->

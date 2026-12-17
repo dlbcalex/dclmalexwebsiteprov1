@@ -20,6 +20,22 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadPartial('partials/footer.html', 'footer-placeholder'),
   ]);
 
+  /* ---------- Contact bar ticker: duplicate the items so the scroll loops
+     seamlessly (skipped for visitors who prefer reduced motion) ---------- */
+  const topbar = document.querySelector('.topbar');
+  const topbarTrack = topbar?.querySelector('.topbar-track');
+  const topbarGroup = topbarTrack?.querySelector('.topbar-group');
+  if (
+    topbarGroup &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    const clone = topbarGroup.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    topbarTrack.appendChild(clone);
+    topbar.classList.add('is-ticker');
+  }
+
   /* ---------- Discourage image saving (privacy) ---------- */
   document.addEventListener('contextmenu', (e) => {
     if (e.target.tagName === 'IMG') e.preventDefault();

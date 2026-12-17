@@ -5373,11 +5373,11 @@ section {
 }
 /* the hero now starts under the floating header, so push its content down */
 .homepage .hero-grid.wrap {
-  padding-top: calc(clamp(3rem, 7vw, 5rem) + 80px);
+  padding-top: calc(clamp(3rem, 7vw, 5rem) + 80px + var(--topbar-h));
 }
 @media (max-width: 1024px) {
   .homepage .hero-grid.wrap {
-    padding-top: calc(3.5rem + 72px);
+    padding-top: calc(3.5rem + 72px + var(--topbar-h));
   }
 }
 /* slightly taller homepage hero on desktop */
@@ -5415,7 +5415,7 @@ body {
     align-items: center;
     gap: 2rem;
     min-height: min(100vh, 760px);
-    padding-top: calc(2.5rem + 72px);
+    padding-top: calc(2.5rem + 72px + var(--topbar-h));
     padding-bottom: 2.5rem;
   }
   .homepage .hero h1 {
@@ -5432,7 +5432,7 @@ body {
   .homepage .hero-grid.wrap {
     justify-items: center;
     gap: 2.6rem;
-    padding-top: calc(4rem + 72px);
+    padding-top: calc(4rem + 72px + var(--topbar-h));
     padding-bottom: 4rem;
     text-align: center;
   }
@@ -5941,4 +5941,1607 @@ body {
     gap: 0.4rem 1.05rem;
     flex-wrap: nowrap;
   }
+}
+
+/* ============================================================
+   TOP CONTACT BAR (partials/header.html .topbar)
+   A slim dark-navy layer above the nav with the church's contact
+   details. Inner pages: the header sticks with a negative top, so the
+   bar scrolls away and the nav stays pinned. Homepage: the fixed header
+   slides up by the bar's height once .is-scrolled is set.
+   ============================================================ */
+:root {
+  --topbar-h: 40px;
+}
+@media (max-width: 819px) {
+  :root {
+    --topbar-h: 38px;
+  }
+}
+.site-header {
+  top: calc(-1 * var(--topbar-h));
+}
+.topbar {
+  position: relative;
+  height: var(--topbar-h);
+  overflow: hidden;
+  color: #e6efff;
+  background:
+    radial-gradient(120% 220% at 0% 0%, rgba(47, 128, 237, 0.35), transparent 55%),
+    linear-gradient(100deg, #0b1733 0%, #13295a 55%, #0d1d42 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-body);
+}
+/* soft light sweep across the bar, every few seconds */
+.topbar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30%;
+  width: 30%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent
+  );
+  animation: topbarSheen 9s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes topbarSheen {
+  0% { transform: translateX(0); }
+  35%, 100% { transform: translateX(470%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topbar::after { animation: none; display: none; }
+}
+.topbar-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-width: calc(var(--maxw) + 6rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.topbar-tag {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+.topbar-cross {
+  width: 13px;
+  height: 13px;
+  fill: var(--gold);
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(215, 38, 61, 0.55));
+}
+.topbar-tag-sub {
+  padding-left: 0.6rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9cc3ff;
+}
+.topbar-items {
+  list-style: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.topbar-items li {
+  display: flex;
+  align-items: center;
+}
+.topbar-items li + li::before {
+  content: '';
+  width: 1px;
+  height: 14px;
+  margin-inline: 0.35rem;
+  background: rgba(255, 255, 255, 0.18);
+}
+.topbar-items a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e6efff;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.topbar-items a:hover,
+.topbar-items a:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+.topbar-ico {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: #9cc3ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s ease;
+}
+.topbar-items a:hover .topbar-ico {
+  stroke: var(--white);
+}
+.topbar-yt-ico {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: #ff3b3b;
+}
+/* which label shows at which width */
+.topbar .tb-mid,
+.topbar .tb-short {
+  display: none;
+}
+.topbar .tb-long {
+  display: inline;
+}
+
+/* small laptops: drop the tagline, keep full details */
+@media (max-width: 1199px) {
+  .topbar-tag {
+    display: none;
+  }
+  .topbar-items {
+    margin-inline: auto;
+  }
+}
+/* tablets: shortened address, everything else in full */
+@media (max-width: 1024px) {
+  .topbar .tb-long {
+    display: none;
+  }
+  .topbar .tb-mid {
+    display: inline;
+  }
+  .topbar-items a {
+    font-size: 0.72rem;
+    padding-inline: 0.5rem;
+  }
+}
+/* phones + small tablets: four quick-action chips spread across the bar */
+@media (max-width: 819px) {
+  .topbar .tb-long,
+  .topbar .tb-mid {
+    display: none;
+  }
+  .topbar .tb-short {
+    display: inline;
+  }
+  .topbar-inner {
+    padding-inline: clamp(0.5rem, 3vw, 1.25rem);
+  }
+  .topbar-items {
+    width: 100%;
+    max-width: 520px;
+    justify-content: space-between;
+  }
+  .topbar-items li + li::before {
+    margin-inline: 0;
+  }
+  .topbar-items a {
+    gap: 0.35rem;
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+@media (max-width: 359px) {
+  .topbar-items a {
+    padding-inline: 0.3rem;
+    font-size: 0.64rem;
+    gap: 0.25rem;
+  }
+  .topbar-ico {
+    width: 12px;
+    height: 12px;
+  }
+  .topbar-yt-ico {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+/* Homepage: header is fixed, so slide it up to tuck the bar away on scroll */
+.homepage .site-header {
+  top: 0;
+  transition: background 0.35s ease, box-shadow 0.35s ease,
+    border-color 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.homepage .site-header.is-scrolled {
+  transform: translateY(calc(-1 * var(--topbar-h)));
+}
+/* over the hero the bar turns to tinted glass */
+.homepage .site-header:not(.is-scrolled) .topbar {
+  background: rgba(8, 16, 36, 0.42);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+/* small tablets: room for the real phone number + email */
+@media (min-width: 600px) and (max-width: 819px) {
+  .topbar-items {
+    max-width: 640px;
+  }
+  .topbar-items li:nth-child(2) .tb-mid,
+  .topbar-items li:nth-child(3) .tb-mid {
+    display: inline;
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+  .topbar-items li:nth-child(2) .tb-short,
+  .topbar-items li:nth-child(3) .tb-short {
+    display: none;
+  }
+}
+
+/* ============================================================
+   HOMEPAGE PASTOR WELCOME: soft background + photo glow
+   (scoped to .pastor-welcome-section only)
+   ============================================================ */
+.pastor-welcome-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 12% 40%, rgba(47, 128, 237, 0.07), transparent 70%),
+    radial-gradient(50% 70% at 92% 70%, rgba(47, 128, 237, 0.06), transparent 70%),
+    var(--white);
+}
+.pastor-welcome-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+/* gentle breathing glow behind the pastor photo */
+.pastor-welcome-photo {
+  position: relative;
+  overflow: visible;
+}
+.pastor-welcome-photo img {
+  position: relative;
+  z-index: 1;
+  border-radius: var(--radius);
+}
+.pastor-welcome-photo::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: 0;
+  border-radius: 24px;
+  background: radial-gradient(
+    closest-side,
+    rgba(47, 128, 237, 0.35),
+    rgba(47, 128, 237, 0) 100%
+  );
+  filter: blur(10px);
+  opacity: 0.8;
+}
+@keyframes welcomeGlow {
+  0%, 100% { opacity: 0.55; transform: scale(0.98); }
+  50%      { opacity: 1;    transform: scale(1.04); }
+}
+
+
+/* ---------- Welcome card (entrance animation only, then still) ---------- */
+.pastor-welcome-section > .wrap.pastor-welcome {
+  position: relative;
+  overflow: hidden;
+  width: min(var(--maxw), 100% - 2 * var(--gutter));
+  max-width: none;
+  margin-inline: auto;
+  padding: clamp(2rem, 4.5vw, 3.75rem);
+  border-radius: 26px;
+  background: linear-gradient(165deg, #ffffff 0%, #f6f9ff 100%);
+  border: 1px solid rgba(47, 128, 237, 0.14);
+  box-shadow:
+    0 40px 80px -40px rgba(13, 18, 38, 0.35),
+    0 12px 24px -16px rgba(13, 18, 38, 0.12);
+}
+/* the card rises in once (base reveal handles opacity) */
+.pastor-welcome-section > .wrap.pastor-welcome[data-reveal='rise'] {
+  transform: translateY(40px) scale(0.98);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pastor-welcome-section > .wrap.pastor-welcome[data-reveal='rise'].is-visible {
+  transform: none;
+}
+/* blue-to-red accent bar across the top that draws in on reveal */
+.pastor-welcome-section > .wrap.pastor-welcome::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--navy-soft) 55%, var(--gold) 100%);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+}
+.pastor-welcome-section > .wrap.pastor-welcome.is-visible::before {
+  width: 100%;
+}
+/* faint corner glow inside the card */
+.pastor-welcome-section > .wrap.pastor-welcome::after {
+  content: '';
+  position: absolute;
+  right: -120px;
+  bottom: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(47, 128, 237, 0.1), transparent);
+  pointer-events: none;
+}
+.pastor-welcome-section > .wrap.pastor-welcome > * {
+  position: relative;
+  z-index: 1;
+}
+.pastor-welcome-section .pastor-welcome-photo,
+.pastor-welcome-section .pastor-welcome-photo img {
+  border-radius: 18px;
+}
+.pastor-welcome-ribbon {
+  margin: 0 0 1rem;
+}
+@media (max-width: 560px) {
+  .pastor-welcome-section > .wrap.pastor-welcome {
+    width: calc(100% - 1.5rem);
+    padding: 1.75rem 1.25rem 2rem;
+    border-radius: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pastor-welcome-section > .wrap.pastor-welcome::before {
+    transition: none;
+  }
+}
+
+/* ---------- Contact bar ticker (main.js clones the group, adds .is-ticker) ---------- */
+/* static fallback: track + group are transparent wrappers */
+.topbar-track,
+.topbar-group {
+  display: contents;
+}
+.topbar.is-ticker .topbar-inner {
+  max-width: none;
+  padding-inline: 0;
+  justify-content: flex-start;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.topbar.is-ticker .topbar-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: topbarTicker 45s linear infinite;
+}
+.topbar.is-ticker:hover .topbar-track,
+.topbar.is-ticker:focus-within .topbar-track {
+  animation-play-state: paused;
+}
+.topbar.is-ticker .topbar-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+}
+/* in ticker mode every width shows the tagline and full details */
+.topbar.is-ticker .topbar-tag {
+  display: flex;
+}
+.topbar.is-ticker .topbar-items {
+  margin: 0;
+  width: auto;
+  max-width: none;
+  justify-content: flex-start;
+}
+.topbar.is-ticker .tb-long {
+  display: inline !important;
+}
+.topbar.is-ticker .tb-mid:not(.tb-long),
+.topbar.is-ticker .tb-short {
+  display: none !important;
+}
+.topbar.is-ticker .topbar-items a {
+  font-size: 0.74rem;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  padding: 0.3rem 0.6rem;
+}
+.topbar.is-ticker .topbar-items li + li::before {
+  margin-inline: 0.35rem;
+}
+/* small cross between the end of one loop and the start of the next */
+.topbar.is-ticker .topbar-group::after {
+  content: '\271D';
+  color: var(--gold);
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+@keyframes topbarTicker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (max-width: 819px) {
+  .topbar.is-ticker .topbar-track {
+    animation-duration: 38s;
+  }
+  .topbar.is-ticker .topbar-items a {
+    font-size: 0.72rem;
+  }
+}
+
+
+/* ---------- Welcome card, refined ---------- */
+.pastor-welcome-section {
+  background:
+    radial-gradient(55% 70% at 8% 20%, rgba(47, 128, 237, 0.09), transparent 70%),
+    radial-gradient(45% 60% at 95% 85%, rgba(215, 38, 61, 0.05), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+}
+.pastor-welcome-section > .wrap.pastor-welcome {
+  grid-template-columns: 0.85fr 1.25fr;
+  gap: clamp(2.5rem, 5.5vw, 5rem);
+  padding: clamp(2.25rem, 5vw, 4rem) clamp(2rem, 5vw, 4.5rem);
+}
+/* photo: offset blue frame + dot grid behind it */
+.pastor-welcome-section .pastor-welcome-photo {
+  position: relative;
+  isolation: isolate;
+  margin: 0 18px 18px 0;
+}
+.pastor-welcome-section .pastor-welcome-photo::before {
+  content: '';
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  z-index: -1;
+  border-radius: 20px;
+  background: linear-gradient(150deg, var(--navy) 0%, var(--navy-soft) 100%);
+  filter: none;
+  opacity: 1;
+  animation: none;
+  transform: none;
+}
+.pastor-welcome-section .pastor-welcome-photo::after {
+  content: '';
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: 110px;
+  height: 110px;
+  z-index: -2;
+  background-image: radial-gradient(rgba(47, 128, 237, 0.35) 1.6px, transparent 1.8px);
+  background-size: 14px 14px;
+}
+.pastor-welcome-section .pastor-welcome-photo img {
+  box-shadow: 0 24px 44px -22px rgba(13, 18, 38, 0.5);
+}
+/* static oversized quote mark behind the heading */
+.pastor-welcome-section .pastor-welcome-copy {
+  position: relative;
+}
+.pastor-welcome-section .pastor-welcome-copy::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.32em;
+  right: -0.05em;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(8rem, 13vw, 11rem);
+  line-height: 1;
+  color: var(--navy);
+  opacity: 0.07;
+  pointer-events: none;
+}
+.pastor-welcome-section .pastor-welcome-lead {
+  color: var(--navy-soft);
+}
+.pastor-welcome-section .signature {
+  font-size: clamp(2rem, 3.2vw, 2.4rem);
+}
+/* actions */
+.pastor-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.5rem;
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(47, 128, 237, 0.14);
+}
+.pastor-welcome-actions .btn {
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+}
+.pastor-welcome-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy-soft);
+  text-decoration: none;
+}
+.pastor-welcome-link span {
+  transition: transform 0.2s ease;
+}
+.pastor-welcome-link:hover span {
+  transform: translateX(4px);
+}
+@media (max-width: 1024px) {
+  .pastor-welcome-section > .wrap.pastor-welcome {
+    grid-template-columns: 1fr;
+  }
+  .pastor-welcome-section .pastor-welcome-photo {
+    max-width: 340px;
+    margin: 0 auto 18px;
+    width: calc(100% - 18px);
+  }
+}
+@media (max-width: 560px) {
+  .pastor-welcome-section > .wrap.pastor-welcome {
+    padding: 2rem 1.25rem 2.25rem;
+  }
+  .pastor-welcome-section .pastor-welcome-photo::before {
+    inset: 12px -12px -12px 12px;
+  }
+  .pastor-welcome-section .pastor-welcome-photo::after {
+    top: -14px;
+    left: -14px;
+    width: 80px;
+    height: 80px;
+  }
+  .pastor-welcome-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+@media (max-width: 560px) {
+  .pastor-welcome-actions {
+    justify-content: center;
+  }
+}
+
+/* ---------- Welcome card: full border instead of the top bar ---------- */
+.pastor-welcome-section > .wrap.pastor-welcome::before {
+  display: none;
+}
+.pastor-welcome-section > .wrap.pastor-welcome {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.86) 0%, rgba(246, 249, 255, 0.86) 100%) padding-box,
+    linear-gradient(135deg, var(--navy) 0%, #9cc3ff 45%, rgba(215, 38, 61, 0.7) 100%) border-box;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+.pastor-welcome-section > .wrap.pastor-welcome::after {
+  display: none;
+}
+
+/* ---------- Flowing lines behind the welcome card ---------- */
+.pastor-welcome-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.pastor-welcome-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.welcome-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.welcome-lines path {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  opacity: 0.32;
+}
+.wl-set--b path {
+  opacity: 0.22;
+}
+.welcome-lines .wl-flow {
+  stroke-width: 3.2;
+  opacity: 0.55;
+  stroke-dasharray: 260 520;
+  animation: wlFlow 14s linear infinite;
+}
+.welcome-lines .wl-flow--red {
+  stroke: var(--gold);
+  opacity: 0.38;
+  stroke-dasharray: 160 640;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+.wl-set {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.wl-set--a {
+  animation: wlDriftA 20s ease-in-out infinite alternate;
+}
+.wl-set--b {
+  animation: wlDriftB 26s ease-in-out infinite alternate;
+}
+@keyframes wlDriftA {
+  from { transform: translate(-50px, 0) rotate(-2deg) scale(1.02); }
+  to   { transform: translate(50px, -28px) rotate(2deg) scale(1.07); }
+}
+@keyframes wlDriftB {
+  from { transform: translate(40px, 10px) rotate(1.5deg); }
+  to   { transform: translate(-40px, 34px) rotate(-1.5deg); }
+}
+@keyframes wlFlow {
+  to { stroke-dashoffset: -780; }
+}
+@media (max-width: 760px) {
+  .welcome-lines path { stroke-width: 2; }
+  .welcome-lines .wl-flow { stroke-width: 2.6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-set,
+  .welcome-lines .wl-flow {
+    animation: none;
+  }
+}
+/* border drawn as its own ring so the translucent card stays white */
+.pastor-welcome-section > .wrap.pastor-welcome {
+  border: 0;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.pastor-welcome-section > .wrap.pastor-welcome::after {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--navy) 0%, #9cc3ff 45%, rgba(215, 38, 61, 0.75) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ============================================================
+   CONNECT PAGE: background effects (flowing lines, drifting glows,
+   dot pattern). Reuses the .welcome-lines / .wl-* line styles.
+   ============================================================ */
+.wa-section,
+.connect-alt-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wa-section > .wrap,
+.connect-alt-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.wa-section {
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgba(47, 128, 237, 0.08), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, rgba(37, 211, 102, 0.08), transparent 70%),
+    var(--white);
+}
+.cx-lines path {
+  opacity: 0.22;
+}
+.cx-lines .wl-set--b path {
+  opacity: 0.15;
+}
+.cx-lines .wl-flow {
+  opacity: 0.45;
+}
+.cx-lines .cx-flow-green {
+  stroke: #25d366;
+  opacity: 0.4;
+  stroke-dasharray: 160 640;
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+
+/* soft blurred glows that drift around */
+.cx-orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.cx-orbs span {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  will-change: transform;
+}
+.cx-orbs span:nth-child(1) {
+  width: 420px;
+  height: 420px;
+  top: -120px;
+  left: -100px;
+  background: rgba(47, 128, 237, 0.35);
+  animation: cxOrbA 22s ease-in-out infinite alternate;
+}
+.cx-orbs span:nth-child(2) {
+  width: 380px;
+  height: 380px;
+  bottom: -120px;
+  right: -80px;
+  background: rgba(37, 211, 102, 0.3);
+  animation: cxOrbB 26s ease-in-out infinite alternate;
+}
+.cx-orbs span:nth-child(3) {
+  width: 260px;
+  height: 260px;
+  top: 40%;
+  left: 55%;
+  background: rgba(215, 38, 61, 0.14);
+  animation: cxOrbC 30s ease-in-out infinite alternate;
+}
+@keyframes cxOrbA {
+  to { transform: translate(140px, 120px) scale(1.15); }
+}
+@keyframes cxOrbB {
+  to { transform: translate(-160px, -100px) scale(1.1); }
+}
+@keyframes cxOrbC {
+  to { transform: translate(-220px, 60px) scale(0.85); }
+}
+
+/* "Other ways to keep up": faded dot grid + glows */
+.connect-alt-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: radial-gradient(rgba(47, 128, 237, 0.22) 1.4px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 50%, #000 20%, transparent 75%);
+  animation: cxDots 40s linear infinite;
+  pointer-events: none;
+}
+@keyframes cxDots {
+  to { background-position: 220px 110px; }
+}
+.cx-orbs--alt span:nth-child(1) {
+  top: auto;
+  bottom: -140px;
+  left: -120px;
+}
+.cx-orbs--alt span:nth-child(2) {
+  bottom: auto;
+  top: -140px;
+  right: -100px;
+  background: rgba(47, 128, 237, 0.28);
+}
+.cx-orbs--alt span:nth-child(3) {
+  background: rgba(37, 211, 102, 0.16);
+}
+
+@media (max-width: 760px) {
+  .cx-orbs span { filter: blur(45px); }
+  .cx-orbs span:nth-child(1) { width: 280px; height: 280px; }
+  .cx-orbs span:nth-child(2) { width: 260px; height: 260px; }
+  .cx-orbs span:nth-child(3) { width: 180px; height: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-orbs span,
+  .connect-alt-section::before {
+    animation: none;
+  }
+}
+/* fade the effects out at the section edges so there's no hard seam */
+.wa-section .cx-orbs,
+.wa-section .cx-lines {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+.wa-section {
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgba(47, 128, 237, 0.08), transparent 70%),
+    var(--white);
+}
+.wa-section .cx-orbs span:nth-child(2) {
+  bottom: 18%;
+}
+.cx-orbs--alt {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+
+/* ---------- Connect page: lighter, text-friendly effects ---------- */
+/* glows: fainter and kept to the corners */
+.cx-orbs span {
+  opacity: 0.32;
+}
+.wa-section .cx-orbs span:nth-child(3),
+.cx-orbs--alt span:nth-child(3) {
+  display: none;
+}
+@keyframes cxOrbA {
+  to { transform: translate(60px, 50px) scale(1.1); }
+}
+@keyframes cxOrbB {
+  to { transform: translate(-70px, -40px) scale(1.08); }
+}
+/* dot pattern: only around the edges, never behind the heading */
+.connect-alt-section::before {
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 55% 60% at 50% 45%, transparent 55%, #000 100%);
+  opacity: 0.8;
+}
+
+
+/* Connect line art: light, and faded out of the centre column where the
+   text sits, so the lines only show in the side margins */
+.wa-section .cx-lines {
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, rgba(0,0,0,0.9) 12%, transparent 32%, transparent 68%, rgba(0,0,0,0.9) 88%, #000 100%);
+  mask-image:
+    linear-gradient(90deg, #000 0%, rgba(0,0,0,0.9) 12%, transparent 32%, transparent 68%, rgba(0,0,0,0.9) 88%, #000 100%);
+}
+.cx-lines path { opacity: 0.2; stroke-width: 1.8; }
+.cx-lines .wl-set--b path { opacity: 0.14; }
+.cx-lines .wl-flow { opacity: 0.4; stroke-width: 2.4; }
+.cx-lines .cx-flow-green { opacity: 0.35; }
+@media (max-width: 760px) {
+  /* phones have no side margin, so keep the lines extra faint */
+  .wa-section .cx-lines {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.45;
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE: light line art that fades in and out, kept to the
+   sides so it never sits behind text (reuses .welcome-lines / .cx-orbs)
+   ============================================================ */
+.contact-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 0% 0%, rgba(47, 128, 237, 0.07), transparent 70%),
+    radial-gradient(50% 45% at 100% 100%, rgba(215, 38, 61, 0.04), transparent 70%),
+    var(--white);
+}
+.contact-welcome > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.contact-welcome .cx-orbs span:nth-child(2) {
+  background: rgba(47, 128, 237, 0.26);
+  bottom: 10%;
+}
+.contact-welcome .cx-orbs span:nth-child(3) {
+  display: none;
+}
+.contact-welcome .ct-lines {
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.9) 12%, transparent 32%, transparent 68%, rgba(0,0,0,0.9) 88%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,0.9) 12%, transparent 32%, transparent 68%, rgba(0,0,0,0.9) 88%, #000 100%);
+}
+.ct-lines path {
+  stroke-width: 1.8;
+  opacity: 0.24;
+}
+.ct-lines .wl-flow {
+  stroke-width: 2.4;
+  opacity: 0.42;
+}
+.ct-lines .wl-flow--red {
+  opacity: 0.3;
+}
+/* each set fades in, drifts, and fades out, taking turns */
+.ct-set {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  animation: ctFade 15s ease-in-out infinite;
+}
+.ct-set--1 { animation-delay: 0s; }
+.ct-set--2 { animation-delay: -5s; }
+.ct-set--3 { animation-delay: -10s; }
+.ct-set--flow {
+  opacity: 1;
+  animation: ctFlowFade 12s ease-in-out infinite;
+}
+@keyframes ctFade {
+  0%   { opacity: 0; transform: translateX(-40px); }
+  25%  { opacity: 1; }
+  60%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(40px); }
+}
+@keyframes ctFlowFade {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+@media (max-width: 760px) {
+  .contact-welcome .ct-lines {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-set,
+  .ct-set--flow {
+    animation: none;
+    opacity: 1;
+  }
+}
+.ct-lines path { opacity: 0.32; }
+.ct-lines .wl-flow { opacity: 0.5; }
+.ct-lines .wl-flow--red { opacity: 0.34; }
+
+/* ============================================================
+   CONNECT + CONTACT: sparse scattered line art + dotted patches
+   (markup: .scatter-bg > svg.sc-lines + span.sc-dots)
+   ============================================================ */
+.wa-help-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.wa-help-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.scatter-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sc-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* softer in the middle column where text sits, never fully gone */
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.35) 62%, #000 82%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 18%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0.35) 62%, #000 82%, #000 100%);
+}
+.sc-line {
+  fill: none;
+  stroke: var(--navy);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  animation: scFade var(--du, 14s) ease-in-out var(--dl, 0s) infinite;
+}
+.sc-line--red {
+  stroke: var(--gold);
+}
+.sc-line--flow {
+  stroke-width: 2.4;
+  stroke-dasharray: 120 260;
+  animation:
+    scFade var(--du, 14s) ease-in-out var(--dl, 0s) infinite,
+    scDash 9s linear infinite;
+}
+@keyframes scFade {
+  0%, 100% { opacity: 0; transform: translateX(-14px); }
+  35%, 65% { opacity: 0.38; transform: translateX(0); }
+}
+@keyframes scDash {
+  to { stroke-dashoffset: -380; }
+}
+/* dotted patches, softly breathing in and out */
+.sc-dots {
+  position: absolute;
+  width: var(--sz, 140px);
+  height: var(--sz, 140px);
+  background-image: radial-gradient(rgba(47, 128, 237, 0.4) 1.5px, transparent 1.7px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 35%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 35%, transparent 100%);
+  opacity: 0.2;
+  animation: scDots 10s ease-in-out var(--dl, 0s) infinite alternate;
+}
+@keyframes scDots {
+  from { opacity: 0.15; transform: translateY(0); }
+  to   { opacity: 0.6;  transform: translateY(-12px); }
+}
+@media (max-width: 760px) {
+  .sc-lines {
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.6;
+  }
+  .sc-dots {
+    width: calc(var(--sz, 140px) * 0.7);
+    height: calc(var(--sz, 140px) * 0.7);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sc-line,
+  .sc-line--flow {
+    animation: none;
+    opacity: 0.25;
+  }
+  .sc-dots {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+
+/* ============================================================
+   HOMEPAGE: Executive Leadership (two large profile cards)
+   ============================================================ */
+.exec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 940px;
+  margin-inline: auto;
+}
+.exec-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow:
+    0 30px 60px -34px rgba(13, 18, 38, 0.45),
+    0 0 0 1px rgba(17, 17, 17, 0.05);
+}
+.exec-card[data-reveal='rise'] {
+  transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.exec-card.is-visible:hover {
+  transform: translateY(-8px);
+  box-shadow:
+    0 40px 70px -34px rgba(13, 18, 38, 0.55),
+    0 0 0 1px rgba(47, 128, 237, 0.3);
+}
+.exec-card-photo {
+  position: relative;
+  aspect-ratio: 5 / 5.2;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 40%, #ffffff 0%, #dce9fb 52%, #b3cff5 100%);
+}
+/* concentric rings behind the portrait */
+.exec-card-photo::before,
+.exec-card-photo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.exec-card-photo::before {
+  width: 74%;
+  border: 2px solid rgba(47, 128, 237, 0.28);
+  box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.4);
+}
+.exec-card-photo::after {
+  width: 96%;
+  border: 1px dashed rgba(47, 128, 237, 0.22);
+}
+.exec-card-photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  padding-top: 1rem;
+  mix-blend-mode: multiply;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center bottom;
+}
+.exec-card:hover .exec-card-photo img {
+  transform: scale(1.04);
+}
+.exec-card-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem 1.65rem;
+  border-top: 4px solid var(--navy);
+}
+.exec-card-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.exec-card-role::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.exec-card-name {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.exec-card-go {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(47, 128, 237, 0.1);
+  color: var(--navy);
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+.exec-card-go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.exec-card:hover .exec-card-go,
+.exec-card:focus-visible .exec-card-go {
+  background: var(--navy);
+  color: var(--white);
+  transform: translateX(4px);
+}
+@media (max-width: 700px) {
+  .exec-grid {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+  }
+  .exec-card-body {
+    padding: 1.25rem 1.35rem 1.4rem;
+  }
+}
+
+/* Welcome message: learn-more button */
+.pastor-welcome-more {
+  margin-top: 1.6rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.6rem;
+}
+@media (max-width: 560px) {
+  .pastor-welcome-more {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Connect page: old moving dot grid stays off */
+.connect-alt-section::before {
+  display: none;
+}
+
+/* ============================================================
+   CONNECT: WhatsApp section inside one big glass card, with
+   slowly swirling colour behind it
+   ============================================================ */
+.wa-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f4f8ff 0%, #ffffff 100%);
+}
+.wa-section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.wa-swirl {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* big blurred colour wheels turning slowly in opposite directions */
+.wa-swirl-a,
+.wa-swirl-b,
+.wa-swirl-c {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.wa-swirl-a {
+  width: 900px;
+  height: 900px;
+  top: -18%;
+  left: -14%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(47, 128, 237, 0.55),
+    rgba(156, 195, 255, 0.15),
+    rgba(37, 211, 102, 0.4),
+    rgba(47, 128, 237, 0.08),
+    rgba(47, 128, 237, 0.55)
+  );
+  animation: waSpin 38s linear infinite;
+}
+.wa-swirl-b {
+  width: 820px;
+  height: 820px;
+  bottom: -16%;
+  right: -14%;
+  background: conic-gradient(
+    from 90deg,
+    rgba(37, 211, 102, 0.45),
+    rgba(47, 128, 237, 0.12),
+    rgba(28, 95, 192, 0.5),
+    rgba(215, 38, 61, 0.14),
+    rgba(37, 211, 102, 0.45)
+  );
+  animation: waSpin 46s linear infinite reverse;
+}
+.wa-swirl-c {
+  width: 520px;
+  height: 520px;
+  top: 38%;
+  left: 40%;
+  background: conic-gradient(
+    from 200deg,
+    rgba(156, 195, 255, 0.5),
+    rgba(255, 255, 255, 0),
+    rgba(47, 128, 237, 0.35),
+    rgba(156, 195, 255, 0.5)
+  );
+  animation: waSpin 30s linear infinite, waDrift 18s ease-in-out infinite alternate;
+}
+@keyframes waSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes waDrift {
+  from { translate: -120px -40px; }
+  to   { translate: 120px 40px; }
+}
+/* a faint spiral line turning behind it all */
+.wa-swirl-rings {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(1400px, 140vw);
+  height: min(1400px, 140vw);
+  margin: calc(min(1400px, 140vw) / -2) 0 0 calc(min(1400px, 140vw) / -2);
+  animation: waSpin 70s linear infinite;
+}
+.wa-swirl-rings path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.7);
+  stroke-width: 1.4;
+}
+
+/* the glass card */
+.wa-glass {
+  position: relative;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1.25rem, 4.5vw, 3.75rem);
+  border-radius: 32px;
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.6) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 40px 90px -40px rgba(13, 30, 70, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(47, 128, 237, 0.1);
+  overflow: hidden;
+}
+/* soft light reflection gliding across the glass */
+.wa-glass::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.55) 48%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  transform: translateX(-60%);
+  animation: waGlint 11s ease-in-out 1.5s infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes waGlint {
+  0%   { transform: translateX(-60%); }
+  40%, 100% { transform: translateX(60%); }
+}
+.wa-glass > * {
+  position: relative;
+  z-index: 1;
+}
+/* entrance: the glass rises and un-blurs */
+.wa-glass[data-reveal='rise'] {
+  transform: translateY(40px) scale(0.97);
+  transition: opacity 1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wa-glass[data-reveal='rise'].is-visible {
+  transform: none;
+}
+/* chips + group cards read a little crisper on glass */
+.wa-glass .wa-chips li {
+  background: rgba(255, 255, 255, 0.85);
+}
+.wa-glass .connect-groups {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  .wa-glass {
+    border-radius: 24px;
+    padding: 1.75rem 1rem 1.25rem;
+    margin-inline: -0.25rem;
+  }
+  .wa-swirl-a { width: 560px; height: 560px; }
+  .wa-swirl-b { width: 520px; height: 520px; }
+  .wa-swirl-c { width: 340px; height: 340px; left: 10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-swirl-a,
+  .wa-swirl-b,
+  .wa-swirl-c,
+  .wa-swirl-rings,
+  .wa-glass::before {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   CONTACT: ripple rings pulsing out from behind the newcomer card
+   + gently rolling waves along the bottom of the section
+   ============================================================ */
+.contact-welcome {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(6rem, 10vw, 8.5rem);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fe 100%);
+}
+.contact-welcome > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.ct-stage {
+  position: relative;
+  isolation: isolate;
+}
+.ct-ripples {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.ct-ripples span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  border: 2px solid rgba(47, 128, 237, 0.35);
+  background: radial-gradient(circle, rgba(47, 128, 237, 0.06), transparent 70%);
+  opacity: 0;
+  animation: ctRipple 8s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+.ct-ripples span:nth-child(2) { animation-delay: 2s; }
+.ct-ripples span:nth-child(3) { animation-delay: 4s; border-color: rgba(215, 38, 61, 0.22); }
+.ct-ripples span:nth-child(4) { animation-delay: 6s; }
+@keyframes ctRipple {
+  0%   { transform: scale(0.9); opacity: 0; }
+  12%  { opacity: 0.9; }
+  100% { transform: scale(4.2); opacity: 0; }
+}
+
+/* waves */
+.ct-waves {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  height: clamp(90px, 12vw, 150px);
+  z-index: 0;
+  pointer-events: none;
+}
+.ct-wave {
+  animation: ctWave 22s linear infinite;
+}
+.ct-wave--1 {
+  fill: rgba(47, 128, 237, 0.08);
+}
+.ct-wave--2 {
+  fill: rgba(47, 128, 237, 0.11);
+  animation-duration: 16s;
+  animation-direction: reverse;
+}
+.ct-wave--3 {
+  fill: rgba(47, 128, 237, 0.16);
+  animation-duration: 11s;
+}
+@keyframes ctWave {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) {
+  .ct-ripples span {
+    width: 300px;
+    height: 300px;
+    margin: -150px 0 0 -150px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-ripples span,
+  .ct-wave {
+    animation: none;
+  }
+  .ct-ripples span:first-child {
+    opacity: 0.4;
+    transform: scale(1.6);
+  }
+}
+/* keep the info cards above the ripple rings */
+.contact-welcome .contact-cards {
+  position: relative;
+  z-index: 1;
+}
+.ct-stage {
+  z-index: 0;
+}
+@keyframes ctRipple {
+  0%   { transform: scale(0.9); opacity: 0; }
+  12%  { opacity: 0.85; }
+  100% { transform: scale(3.4); opacity: 0; }
+}
+/* Connect: let the swirl fade out before the section edge */
+.wa-swirl {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 75%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 75%, transparent 100%);
+}
+
+/* Connect swirl: blues only (no green) */
+.wa-swirl-a {
+  background: conic-gradient(
+    from 0deg,
+    rgba(47, 128, 237, 0.55),
+    rgba(156, 195, 255, 0.15),
+    rgba(28, 95, 192, 0.4),
+    rgba(47, 128, 237, 0.08),
+    rgba(47, 128, 237, 0.55)
+  );
+}
+.wa-swirl-b {
+  background: conic-gradient(
+    from 90deg,
+    rgba(156, 195, 255, 0.5),
+    rgba(47, 128, 237, 0.12),
+    rgba(28, 95, 192, 0.5),
+    rgba(215, 38, 61, 0.1),
+    rgba(156, 195, 255, 0.5)
+  );
+}
+
+/* Contact: calmer motion (slower, fewer, softer) */
+.ct-ripples span {
+  animation-duration: 14s;
+  border-width: 1.5px;
+}
+.ct-ripples span:nth-child(2) { animation-delay: 4.7s; }
+.ct-ripples span:nth-child(3) { animation-delay: 9.4s; }
+.ct-ripples span:nth-child(4) { display: none; }
+@keyframes ctRipple {
+  0%   { transform: scale(0.95); opacity: 0; }
+  15%  { opacity: 0.6; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+.ct-wave--1 { animation-duration: 60s; }
+.ct-wave--2 { animation-duration: 46s; }
+.ct-wave--3 { animation-duration: 34s; }
+
+/* ============================================================
+   CONNECT: big moving grid behind the glass card (replaces swirl)
+   ============================================================ */
+.wa-grid {
+  position: absolute;
+  inset: -120px;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(47, 128, 237, 0.22) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(47, 128, 237, 0.22) 1.5px, transparent 1.5px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 45%, #000 35%, transparent 85%);
+  animation: waGridMove 18s linear infinite;
+}
+@keyframes waGridMove {
+  to { background-position: 96px 96px, 96px 96px; }
+}
+@media (max-width: 760px) {
+  .wa-grid { background-size: 64px 64px; }
+  @keyframes waGridMove {
+    to { background-position: 64px 64px, 64px 64px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-grid { animation: none; }
+}
+
+/* Contact: more ripples, still calm (6 rings over a 14s cycle) */
+.ct-ripples span:nth-child(4) { display: block; }
+.ct-ripples span:nth-child(1) { animation-delay: 0s; }
+.ct-ripples span:nth-child(2) { animation-delay: 2.33s; }
+.ct-ripples span:nth-child(3) { animation-delay: 4.67s; }
+.ct-ripples span:nth-child(4) { animation-delay: 7s; }
+.ct-ripples span:nth-child(5) { animation-delay: 9.33s; border-color: rgba(215, 38, 61, 0.2); }
+.ct-ripples span:nth-child(6) { animation-delay: 11.67s; }
+@keyframes ctRipple {
+  0%   { transform: scale(0.95); opacity: 0; }
+  15%  { opacity: 0.6; }
+  100% { transform: scale(3.2); opacity: 0; }
 }

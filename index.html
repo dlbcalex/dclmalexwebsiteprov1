@@ -172,7 +172,25 @@
      WELCOME FROM THE LOCATION PASTOR
      ============================================================ -->
     <section class="pastor-welcome-section section-light">
-      <div class="wrap pastor-welcome">
+      <!-- decorative flowing lines behind the welcome card -->
+      <svg class="welcome-lines" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <g class="wl-set wl-set--a">
+          <path d="M-120 420 C 180 260, 360 600, 640 420 S 1100 180, 1560 360" />
+          <path d="M-120 460 C 200 300, 380 640, 660 460 S 1120 220, 1560 400" />
+          <path d="M-120 500 C 220 340, 400 680, 680 500 S 1140 260, 1560 440" />
+          <path d="M-120 540 C 240 380, 420 720, 700 540 S 1160 300, 1560 480" />
+        </g>
+        <g class="wl-set wl-set--b">
+          <path d="M-120 120 C 240 20, 420 280, 760 150 S 1200 0, 1560 100" />
+          <path d="M-120 160 C 260 60, 440 320, 780 190 S 1220 40, 1560 140" />
+          <path d="M-120 200 C 280 100, 460 360, 800 230 S 1240 80, 1560 180" />
+        </g>
+        <g class="wl-set wl-set--c">
+          <path class="wl-flow" d="M-120 330 C 260 180, 520 520, 860 320 S 1300 160, 1560 300" />
+          <path class="wl-flow wl-flow--red" d="M-120 370 C 280 230, 540 560, 880 360 S 1320 200, 1560 340" />
+        </g>
+      </svg>
+      <div class="wrap pastor-welcome" data-reveal="rise" data-reveal-delay="0">
         <figure
           class="pastor-welcome-photo"
           data-reveal="left"
@@ -181,6 +199,12 @@
           <img src="images/pstjamara.JPG" alt="Pastor Dr. James Amara" />
         </figure>
         <div class="pastor-welcome-copy">
+          <span
+            class="ribbon pastor-welcome-ribbon"
+            data-reveal="right"
+            data-reveal-delay="100"
+            >From Our Location Pastor</span
+          >
           <h2
             class="pastor-welcome-title"
             data-reveal="right"
@@ -217,6 +241,13 @@
               VA</span
             >
           </div>
+          <a
+            href="pastor-amara.html"
+            class="btn btn-gold pastor-welcome-more"
+            data-reveal="right"
+            data-reveal-delay="720"
+            >Learn More About Pastor Amara <span aria-hidden="true">&rarr;</span></a
+          >
         </div>
       </div>
     </section>
@@ -228,75 +259,44 @@
       <div class="wrap">
         <div class="section-head">
           <span class="ribbon"
-            ><span class="dot">&#9670;</span> Our Leadership
+            ><span class="dot">&#9670;</span> Our Executive Leadership
             <span class="dot">&#9670;</span></span
           >
-          <h2>The shepherds who lead us</h2>
+          <h2>Guided by faithful leadership</h2>
           <p>
-            From our General Superintendent to our Location Pastor, meet the
-            leaders God has set over this ministry.
+            The global and regional leaders who oversee Deeper Life Bible
+            Church and its ministry.
           </p>
         </div>
-        <div class="leaders-grid">
-          <article class="leader-tile" data-reveal="rise" data-reveal-delay="0">
-            <div class="leader-tile-photo leader-tile-photo--cutout">
-              <img
-                src="images/kumuyiyes.png"
-                alt="Pastor Dr. William F. Kumuyi"
-                loading="lazy"
-              />
+        <div class="exec-grid">
+          <a href="pastor-kumuyi.html" class="exec-card" data-reveal="rise" data-reveal-delay="0" aria-label="General Superintendent &amp; Founder: Pastor Dr. William F. Kumuyi">
+            <div class="exec-card-photo">
+              <img src="images/kumuyiyes.png" alt="Pastor Dr. William F. Kumuyi" loading="lazy" />
             </div>
-            <div class="leader-tile-body">
-              <span class="leader-tile-role">General Superintendent</span>
-              <h3>Pastor Dr. William F. Kumuyi</h3>
-              <p>
-                Founder of Deeper Life Bible Church, overseeing the global
-                ministry since 1973.
-              </p>
-              <a href="pastor-kumuyi.html" class="leader-tile-btn"
-                >Learn more <span aria-hidden="true">&rarr;</span></a
-              >
+            <div class="exec-card-body">
+              <div class="exec-card-text">
+                <span class="exec-card-role">General Superintendent &amp; Founder</span>
+                <h3 class="exec-card-name">Pastor Dr. William F. Kumuyi</h3>
+              </div>
+              <span class="exec-card-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
             </div>
-          </article>
-          <article class="leader-tile" data-reveal="rise" data-reveal-delay="140">
-            <div class="leader-tile-photo leader-tile-photo--cutout">
-              <img
-                src="images/psdada.png"
-                alt="Pastor Dr. Michael A. Dada"
-                loading="lazy"
-              />
+          </a>
+          <a href="pastor-dada.html" class="exec-card" data-reveal="rise" data-reveal-delay="140" aria-label="Regional Overseer: Pastor Dr. Michael A. Dada">
+            <div class="exec-card-photo">
+              <img src="images/psdada.png" alt="Pastor Dr. Michael A. Dada" loading="lazy" />
             </div>
-            <div class="leader-tile-body">
-              <span class="leader-tile-role">Regional Overseer</span>
-              <h3>Pastor Dr. Michael A. Dada</h3>
-              <p>
-                Leading Deeper Life Bible Church across the Eastern United
-                States.
-              </p>
-              <a href="pastor-dada.html" class="leader-tile-btn"
-                >Learn more <span aria-hidden="true">&rarr;</span></a
-              >
+            <div class="exec-card-body">
+              <div class="exec-card-text">
+                <span class="exec-card-role">Regional Overseer</span>
+                <h3 class="exec-card-name">Pastor Dr. Michael A. Dada</h3>
+              </div>
+              <span class="exec-card-go" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
             </div>
-          </article>
-          <article class="leader-tile" data-reveal="rise" data-reveal-delay="280">
-            <div class="leader-tile-photo">
-              <img
-                src="images/pstjamesamara.jpg"
-                alt="Pastor Dr. James Amara"
-                loading="lazy"
-              />
-            </div>
-            <div class="leader-tile-body">
-              <span class="leader-tile-role">Location Pastor</span>
-              <h3>Pastor Dr. James Amara</h3>
-              <p>
-                Shepherding our church family here in Alexandria, Virginia.
-              </p>
-              <a href="pastor-amara.html" class="leader-tile-btn"
-                >Learn more <span aria-hidden="true">&rarr;</span></a
-              >
-            </div>
-          </article>
+          </a>
         </div>
       </div>
     </section>
